@@ -449,7 +449,9 @@ export default {
           start_date: era.start_date,
           end_date: era.end_date
         }
-        s.locate_year(res.year == null ? era.start : res.year, era)
+        // 定位到当前选中的年号本身（与点击年号一致：以该年号起始年居中），
+        // 不能用 res.year——它固定是第一条结果的起始年，多结果循环时会停在第一条。
+        s.locate_year(era.start, era)
         s.era_search_msg = '已定位（第 ' + (s.era_search_index + 1) + '/' + res.eras.length + ' 条）：' +
           era.country + ' ' + era.dynasty + ' ' + era.era + '（' + era.start_date + ' ~ ' + era.end_date + '）'
       } else if (res.year != null) {
